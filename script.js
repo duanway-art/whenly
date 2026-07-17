@@ -23,7 +23,15 @@ const screenshots = {
 
 const dict = {
   zh: {
+    nav_privacy: "隐私政策",
+    nav_agreement: "用户协议",
     nav_download: "下载 App",
+    legal_back: "← 返回首页",
+    legal_privacy_title: "隐私政策",
+    legal_agreement_title: "用户协议",
+    page_title_home: "时笺 Whenly - 把今天，交给时间",
+    page_title_privacy: "隐私政策 · 时笺 Whenly",
+    page_title_agreement: "用户协议 · 时笺 Whenly",
     hero_eyebrow: "给未来的一封信",
     hero_title: "把今天，交给时间",
     hero_text:
@@ -66,7 +74,15 @@ const dict = {
     footer_text: "真正值得等待的，是未来与你温柔重逢的那一天。"
   },
   en: {
+    nav_privacy: "Privacy Policy",
+    nav_agreement: "User Agreement",
     nav_download: "Download App",
+    legal_back: "← Back to Home",
+    legal_privacy_title: "Privacy Policy",
+    legal_agreement_title: "User Agreement",
+    page_title_home: "Whenly - Leave Today To Time",
+    page_title_privacy: "Privacy Policy · Whenly",
+    page_title_agreement: "User Agreement · Whenly",
     hero_eyebrow: "A Letter To The Future",
     hero_title: "Leave Today To Time",
     hero_text:
@@ -110,23 +126,40 @@ const dict = {
   }
 };
 
+const page = window.WHENLY_PAGE || { type: "home" };
 const toggle = document.getElementById("lang-toggle");
 const year = document.getElementById("year");
+
+function renderLegalBody(lang) {
+  const body = document.getElementById("legal-body");
+  if (!body || !window.WHENLY_LEGAL) return;
+  const docKey = page.doc === "agreement" ? "agreement" : "privacy";
+  const text = window.WHENLY_LEGAL[lang][docKey] || "";
+  body.textContent = text;
+}
 
 function setLanguage(lang) {
   const content = dict[lang];
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  document.title = lang === "zh"
-    ? "时笺 Whenly - 把今天，交给时间"
-    : "Whenly - Leave Today To Time";
-  toggle.textContent = lang === "zh" ? "EN" : "中文";
+
+  if (page.type === "legal") {
+    document.title =
+      page.doc === "agreement"
+        ? content.page_title_agreement
+        : content.page_title_privacy;
+  } else {
+    document.title = content.page_title_home;
+  }
+
+  if (toggle) {
+    toggle.textContent = lang === "zh" ? "EN" : "中文";
+  }
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (content[key]) el.textContent = content[key];
   });
 
-  // Swap screenshot images based on language
   const grid = document.getElementById("shot-grid");
   if (grid) {
     grid.innerHTML = screenshots[lang]
@@ -139,22 +172,27 @@ function setLanguage(lang) {
       .join("");
   }
 
+  renderLegalBody(lang);
   localStorage.setItem("whenly_lang", lang);
 }
 
-toggle.addEventListener("click", () => {
-  const current = localStorage.getItem("whenly_lang") || "zh";
-  setLanguage(current === "zh" ? "en" : "zh");
-});
+if (toggle) {
+  toggle.addEventListener("click", () => {
+    const current = localStorage.getItem("whenly_lang") || "zh";
+    setLanguage(current === "zh" ? "en" : "zh");
+  });
+}
 
 const modal = document.getElementById("coming-soon-modal");
 
 function openComingSoonModal() {
+  if (!modal) return;
   modal.hidden = false;
   document.body.style.overflow = "hidden";
 }
 
 function closeComingSoonModal() {
+  if (!modal) return;
   modal.hidden = true;
   document.body.style.overflow = "";
 }
@@ -171,10 +209,12 @@ document.querySelectorAll(".js-modal-close").forEach((el) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !modal.hidden) {
+  if (modal && event.key === "Escape" && !modal.hidden) {
     closeComingSoonModal();
   }
 });
 
-year.textContent = new Date().getFullYear();
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
 setLanguage(localStorage.getItem("whenly_lang") || "zh");

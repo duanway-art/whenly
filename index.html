@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>时笺 Whenly - 把今天，交给时间</title>
+  <meta name="description" content="时笺（Whenly）是一个写给未来的时间信箱。封存文字、照片与回忆，在约定的时刻启封。支持再封存、iCloud 同步与 Pro 会员。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">时笺 <span>/ Whenly</span></a>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
+        <button type="button" class="btn btn-primary js-download" data-i18n="nav_download">下载 App</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero_eyebrow">给未来的一封信</p>
+          <h1 data-i18n="hero_title">把今天，交给时间</h1>
+          <p class="hero-text" data-i18n="hero_text">
+            时笺是一个安静的时间信箱。写下此刻的心意，封存后只在约定日期启封。你可以寄给未来的自己，也可以寄给你珍视的人。
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#features" data-i18n="hero_cta_1">了解功能</a>
+            <a class="btn btn-ghost" href="#pro" data-i18n="hero_cta_2">查看 Pro</a>
+          </div>
+        </div>
+        <div class="card quote-card">
+          <p data-i18n="quote">
+            “有些话，只有在对的时间读到，才拥有完整的意义。”
+          </p>
+          <span data-i18n="quote_author">- 一个相信时间的人</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 data-i18n="features_title">核心功能</h2>
+        <div class="feature-grid">
+          <article class="card">
+            <h3 data-i18n="f1_title">写一封信，寄给未来</h3>
+            <p data-i18n="f1_text">写下文字，选择收件人，记录今天想留下的话。</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f2_title">约定启封时间</h3>
+            <p data-i18n="f2_text">每封信都可以设置开启日期；未到时间前无法阅读正文。</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f3_title">封存并等待</h3>
+            <p data-i18n="f3_text">信件像被时间收起，静静沉睡，直到与你约定的那一天。</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f4_title">到时启封，温柔重逢</h3>
+            <p data-i18n="f4_text">时间会改变读信的人。启封时，读到的不只是文字，还有一路成长。</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f5_title">再次封存（再封存）</h3>
+            <p data-i18n="f5_text">如果还没准备好，你可以重新设定启封日期，与未来再约一次相见。</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f6_title">时间轴与垃圾桶管理</h3>
+            <p data-i18n="f6_text">按解锁时间查看信件，支持删除与恢复，管理更清晰。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="container">
+        <h2 data-i18n="shots_title">界面截图</h2>
+        <div id="shot-grid" class="shot-grid"></div>
+      </div>
+    </section>
+
+    <section id="pro" class="section alt">
+      <div class="container">
+        <h2 data-i18n="pro_title">时笺 Pro</h2>
+        <p class="section-intro" data-i18n="pro_intro">解锁无限封存信件与完整主题能力，提供月付、年付与一次性买断。</p>
+        <div class="plan-grid">
+          <div class="card plan">
+            <h3 data-i18n="pro_monthly">月订阅</h3>
+            <p class="price">$6.99<span data-i18n="per_month">/月</span></p>
+          </div>
+          <div class="card plan">
+            <h3 data-i18n="pro_yearly">年订阅</h3>
+            <p class="price">$69.99<span data-i18n="per_year">/年</span></p>
+          </div>
+          <div class="card plan">
+            <h3 data-i18n="pro_lifetime">永久买断</h3>
+            <p class="price">$99.99<span data-i18n="lifetime"> 一次性</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container info-grid">
+        <div class="card">
+          <h3 data-i18n="privacy_title">隐私与数据</h3>
+          <p data-i18n="privacy_text">默认本地优先，支持 iCloud 同步。首封欢迎信仅保存在本机，不上传 iCloud。</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="platform_title">平台支持</h3>
+          <p data-i18n="platform_text">iOS 17+，SwiftUI 原生体验。界面支持中文与英文。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section cta">
+      <div class="container">
+        <h2 data-i18n="download_title">开始你的第一封信</h2>
+        <p data-i18n="download_text">愿每一份心意，都不负等待。</p>
+        <button type="button" class="btn btn-primary js-download" data-i18n="download_button">即将登陆 App Store</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="coming-soon-modal" class="modal" hidden>
+    <div class="modal-backdrop js-modal-close"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="coming-soon-text">
+      <p id="coming-soon-text" data-i18n="coming_soon">即将上线敬请期待！</p>
+      <button type="button" class="btn btn-primary js-modal-close" data-i18n="coming_soon_ok">好的</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© <span id="year"></span> 时笺 Whenly</span>
+      <span data-i18n="footer_text">真正值得等待的，是未来与你温柔重逢的那一天。</span>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

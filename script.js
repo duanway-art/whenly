@@ -68,9 +68,7 @@ const dict = {
     platform_text: "iOS 17+，SwiftUI 原生体验。界面支持中文与英文。",
     download_title: "开始你的第一封信",
     download_text: "愿每一份心意，都不负等待。",
-    download_button: "即将登陆 App Store",
-    coming_soon: "即将上线敬请期待！",
-    coming_soon_ok: "好的",
+    download_button: "前往 App Store 下载",
     footer_text: "真正值得等待的，是未来与你温柔重逢的那一天。"
   },
   en: {
@@ -119,9 +117,7 @@ const dict = {
     platform_text: "Built with SwiftUI for iOS 17+ with Chinese and English interfaces.",
     download_title: "Write Your First Letter",
     download_text: "May every feeling you seal be worth the wait.",
-    download_button: "Coming Soon On App Store",
-    coming_soon: "Coming soon. Stay tuned!",
-    coming_soon_ok: "OK",
+    download_button: "Download on the App Store",
     footer_text: "What is worth waiting for is the day you gently meet your past self again."
   }
 };
@@ -176,6 +172,14 @@ function setLanguage(lang) {
   localStorage.setItem("whenly_lang", lang);
 }
 
+const APP_STORE_URL = "https://apps.apple.com/app/id6791524162";
+
+function bindDownloadLinks() {
+  document.querySelectorAll(".js-download").forEach((link) => {
+    link.setAttribute("href", APP_STORE_URL);
+  });
+}
+
 if (toggle) {
   toggle.addEventListener("click", () => {
     const current = localStorage.getItem("whenly_lang") || "zh";
@@ -183,38 +187,8 @@ if (toggle) {
   });
 }
 
-const modal = document.getElementById("coming-soon-modal");
-
-function openComingSoonModal() {
-  if (!modal) return;
-  modal.hidden = false;
-  document.body.style.overflow = "hidden";
-}
-
-function closeComingSoonModal() {
-  if (!modal) return;
-  modal.hidden = true;
-  document.body.style.overflow = "";
-}
-
-document.querySelectorAll(".js-download").forEach((btn) => {
-  btn.addEventListener("click", (event) => {
-    event.preventDefault();
-    openComingSoonModal();
-  });
-});
-
-document.querySelectorAll(".js-modal-close").forEach((el) => {
-  el.addEventListener("click", closeComingSoonModal);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (modal && event.key === "Escape" && !modal.hidden) {
-    closeComingSoonModal();
-  }
-});
-
 if (year) {
   year.textContent = new Date().getFullYear();
 }
+bindDownloadLinks();
 setLanguage(localStorage.getItem("whenly_lang") || "zh");

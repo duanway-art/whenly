@@ -1,5 +1,5 @@
 (() => {
-  const store = 'https://apps.apple.com/app/id6791524162?pt=128758406&ct=wl_web&mt=8';
+  const store = 'https://apps.apple.com/us/app/id6791524162?pt=128758406&ct=wl_web&mt=8';
   const root = document.documentElement;
   const toggle = document.querySelector('#lang');
   const items = [...document.querySelectorAll('[data-en]')];
@@ -16,10 +16,11 @@
   ];
   let index = 0;
   let language;
-  for (const el of items) el.dataset.zh = el.textContent;
-  for (const img of images) img.dataset.zhAlt = img.alt;
+  for (const el of items) el.dataset.zh ??= el.textContent;
+  for (const img of images) img.dataset.zhAlt ??= img.alt;
   for (const link of document.querySelectorAll('.button')) {
     if (!link.hasAttribute('href')) link.href = store;
+    if (link.hostname === 'apps.apple.com') link.href = window.nonoorStore('6791524162') + link.search;
   }
 
   function display(lang) {
@@ -62,7 +63,7 @@
     }
   }
 
-  let preferred = new URLSearchParams(location.search).get('lang');
+  let preferred = root.dataset.locale || new URLSearchParams(location.search).get('lang');
   try { preferred ||= localStorage.getItem('whenly_lang'); } catch {}
   display((preferred || navigator.language).startsWith('zh') ? 'zh' : 'en');
   toggle.onclick = () => {

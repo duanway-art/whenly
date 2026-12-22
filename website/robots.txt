@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whenly.nonoor.com/sitemap.xml
